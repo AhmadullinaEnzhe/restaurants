@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-size: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    color: rgb(186, 56, 191);
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    text-align: center;
+    color: rgba(186, 56, 191, 0.686);
+}
+
+.form-container {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: rgb(186, 56, 191);
+}
+
+button, .btn-cancel {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 5px;
+    transition: all 0.3s;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: rgb(186, 56, 191);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #5a67d8;
+}
+
+.btn-cancel {
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-cancel:hover {
+    background: #5a6268;
+}
+
+h3 {
+    text-align: center;
+    color:rgb(84, 99, 181)
+}
+
+.restaurant-content {
+    border: 1px solid black;
+    box-shadow: 5px 5px 5px black;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.btn-edit {
+    background: #9dd161;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+.btn-edit:hover {
+    background: #74bf1f;
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+}
+
+

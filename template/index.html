@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рестораны города Казани</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Список ресторанов</h1>
+        <div class="search-rest">
+            <form action="/restaurants/search" method="get">
+                <input type="text" name="specialization" id="" placeholder="Специализация ресторана" required>
+                <div class="button-container">
+                    <button type="submit" class="btn-primary">Найти</button>    
+                </div>
+                {% if not restaurants_search %}
+                <p class="empty-state">Рестораны не найдены.</p>
+                {% endif %} 
+                {% for restaurant_search in restaurants_search %}
+                    <div class="restaurant-item">
+                        <div class="restaurant-content">
+                            <h3>{{ restaurant_search.title }}</h3>
+                            <h4>{{ restaurant_search.specialization }}</h4>
+                            {% if restaurant_search.address %}
+                            <p>{{ restaurant_search.address }}</p>
+                            {% endif %}
+                            {% if restaurant_search.website %}
+                            <p>{{ restaurant_search.website }}</p>
+                            {% endif %}
+                            {% if restaurant_search.contact_phone %}
+                            <p>{{ restaurant_search.contact_phone }}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endfor %}
+            </form>
+        </div>
+        <div class="form-container">
+            <h2>{{ "Редактировать ресторан" if editing_restaurant else "Добавить ресторан" }}</h2>
+            <form action="{{ '/restaurants/' + editing_restaurant.id|string + '/edit/' if editing_restaurant else '/restaurants/' }}" method="post">
+                <input type="text" name="title" placeholder="Название ресторана"
+                    value="{{ editing_restaurant.title if editing_restaurant }}" required>
+                <input type="text" name="specialization" placeholder="Специализация ресторана"
+                    value="{{ editing_restaurant.specialization if editing_restaurant }}" required>
+                <input type="text" name="address" placeholder="Адреса ресторана (необязательно)"
+                    value="{{ editing_restaurant.address if editing_restaurant }}">
+                <input type="text" name="website" placeholder="Веб-сайт ресторана (необязательно)"
+                value="{{ editing_restaurant.website if editing_restaurant }}">
+                <input type="text" name="contact_phone" placeholder="Контактный номер ресторана (необязательно)"
+                value="{{ editing_restaurant.contact_phone if editing_restaurant }}">
+                <div class="button-container">
+                    <button type="submit" class="btn-primary">
+                        {{ "Сохранить изменения" if editing_restaurant else "Добавить ресторан" }}
+                    </button>    
+                </div>
+                
+
+                {% if editing_restaurant %}
+                <a href="/"class=btn-cancel>Отмена</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="restaurants-container">
+            <h2>Рестораны города Казани ({{ restaurants|length }})</h2>
+            {% if not restaurants %}
+            <p class="empty-state">Ресторанов пока нет! Добавьте первый ресторан.</p>
+            {% endif %}
+
+            {% for restaurant in restaurants %}
+            <div class="restaurant-item">
+                <div class="restaurant-content">
+                    <h3>{{ restaurant.title }}</h3>
+                    <h4>{{ restaurant.specialization }}</h4>
+                    {% if restaurant.address %}
+                    <p>{{ restaurant.address }}</p>
+                    {% endif %}
+                    {% if restaurant.website %}
+                    <p>{{ restaurant.website }}</p>
+                    {% endif %}
+                    {% if restaurant.contact_phone %}
+                    <p>{{ restaurant.contact_phone }}</p>
+                    {% endif %}
+                    <div class="rest-actions">
+                        <a href="/restaurants/{{ restaurant.id }}/edit" class="btn-edit">✏️</a>
+
+                        <form action="/restaurants/{{ restaurant.id }}/delete" method="post" style="display: inline;">
+                            <button type="submit" class="btn-delete" 
+                                onclick="return confirm('Удалить этот ресторан?')">🗑️</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>
